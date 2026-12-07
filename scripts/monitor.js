@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { setTimeout } from 'node:timers/promises';
 import { checkArchiveHealth } from './archive-health.js';
+import { recoverPublication } from './recover-publication.js';
 import { actionMask, sourceClient } from './source.js';
 
 async function readPages(path) {
@@ -30,6 +31,10 @@ try {
     assert.equal(disclosure.record.seq, seq, 'Published disclosure sequence disagrees with Pages status');
     assert.equal(disclosure.chain_hash, chain_hash, 'Published disclosure hash disagrees with Pages status');
     console.log(JSON.stringify({ observed_on_pages_at: new Date().toISOString(), seq, chain_hash }));
+  }
+  if (process.env.ARCHIVE_REPAIR === '1' && result.overdueDisclosure !== null) {
+    console.log(await recoverPublication({ seq: result.overdueDisclosure,
+      repository: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN }));
   }
   for (const message of result.warnings) console.log(`::warning title=Signal proof archive::${message}`);
   if (result.failures.length) {

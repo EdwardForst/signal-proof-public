@@ -1,10 +1,16 @@
 name: Archive and publish signal proofs
+run-name: ${{ inputs.recovery_reason || 'Archive and publish signal proofs' }}
 on:
   push:
     branches: [main]
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      recovery_reason:
+        description: Bounded recovery identifier (leave empty for manual runs)
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
