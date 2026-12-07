@@ -23,7 +23,7 @@ function check({ page = {}, source = {}, archived = [] } = {}) {
 
 test('healthy Pages checkpoints agree with the Worker', async () => {
   const result = await check({ archived: [commitment(1, 30, 'verified')] });
-  assert.deepEqual(result, { warnings: [], failures: [] });
+  assert.deepEqual(result, { warnings: [], failures: [], overdueDisclosure: null });
 });
 
 test('fresh lag warns and overdue disclosure lag fails using release time', async () => {
@@ -34,6 +34,7 @@ test('fresh lag warns and overdue disclosure lag fails using release time', asyn
   });
   assert.deepEqual(result.warnings, ['Pages is behind the source for commitments (1 vs 2).']);
   assert.deepEqual(result.failures, ['Pages is behind the source for disclosures (0 vs 1).']);
+  assert.equal(result.overdueDisclosure, 1);
 });
 
 test('stale sync and divergent hashes produce independent failures', async () => {
@@ -44,6 +45,7 @@ test('stale sync and divergent hashes produce independent failures', async () =>
   assert.equal(result.failures.length, 2);
   assert.match(result.failures[0], /last successful sync/);
   assert.match(result.failures[1], /checkpoint disagrees/);
+  assert.equal(result.overdueDisclosure, null);
 });
 
 test('checks the live TSA state and reports the oldest pending even before Pages sync', async () => {
