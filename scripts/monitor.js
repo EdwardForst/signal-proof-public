@@ -32,8 +32,10 @@ try {
     assert.equal(disclosure.chain_hash, chain_hash, 'Published disclosure hash disagrees with Pages status');
     console.log(JSON.stringify({ observed_on_pages_at: new Date().toISOString(), seq, chain_hash }));
   }
-  if (process.env.ARCHIVE_REPAIR === '1' && result.overdueDisclosure !== null) {
-    console.log(await recoverPublication({ seq: result.overdueDisclosure,
+  if (process.env.ARCHIVE_REPAIR === '1' &&
+      (result.overdueCommitment !== null || result.overdueDisclosure !== null)) {
+    console.log(await recoverPublication({ commitmentSeq: result.overdueCommitment,
+      disclosureSeq: result.overdueDisclosure,
       repository: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN }));
   }
   for (const message of result.warnings) console.log(`::warning title=Signal proof archive::${message}`);

@@ -26,6 +26,7 @@ export async function checkArchiveHealth({ pages, archived, fetchSource, now = D
   ])).map(validHead);
   const warnings = [];
   const failures = [];
+  let overdueCommitment = null;
   let overdueDisclosure = null;
   let checkpointMismatch = false;
   const commitments = new Map();
@@ -61,7 +62,8 @@ export async function checkArchiveHealth({ pages, archived, fetchSource, now = D
       const message = `Pages is behind the source for ${name} (${pageHead.seq} vs ${sourceHead.seq}).`;
       const missingAge = age(await firstMissingTime(pageHead.seq + 1), now);
       if (missingAge >= MAX_PAGE_LAG) {
-        if (name === 'disclosures') overdueDisclosure = pageHead.seq + 1;
+        if (name === 'commitments') overdueCommitment = pageHead.seq + 1;
+        else overdueDisclosure = pageHead.seq + 1;
         failures.push(message);
       }
       else warnings.push(message);
@@ -96,5 +98,8 @@ export async function checkArchiveHealth({ pages, archived, fetchSource, now = D
     failures.push('The TSA monitoring backlog exceeded the 100-commitment scan limit.');
   }
 
-  return { warnings, failures, overdueDisclosure: checkpointMismatch ? null : overdueDisclosure };
+  return { warnings, failures,
+    overdueCommitment: checkpointMismatch ? null : overdueCommitment,
+    overdueDisclosure: checkpointMismatch ? null : overdueDisclosure };
+
 }
