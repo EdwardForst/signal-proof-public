@@ -316,5 +316,41 @@
       "status": "pending",
       "attempts": 0
     }
+  },
+  {
+    "record": {
+      "domain": "signal-proof-event-v1",
+      "stream_id": "signal-proof-v1",
+      "deployment_id": "signal-proof-v1",
+      "seq": 14,
+      "received_at": "2026-12-08T20:00:00.000Z",
+      "payload_hash": "a90f3a9df96e84562665d510fca6e15bb1557ae9c36dbed92ef0b3f51aea2c7e",
+      "previous_hash": "d2ed9185593d9b23bfcddfd365f404ae7571a49bc0dfec4801fdc9031abb2049",
+      "key_id": "key-v1"
+    },
+    "chain_hash": "dcdf98c78162123eabfe293f13afa6531c1fe26e255cb75cf703c0ab714a0489",
+    "signature": "nP++RkXyGzgxQukJkUdI9iismfBRpAxexUU9tKS84EUvYmTSV91eORuROhJEYkJrw+TywWCTG+ip6Agm5g+eBw==",
+    "tsa": {
+      "status": "pending",
+      "attempts": 0
+    }
+  },
+  {
+    "record": {
+      "domain": "signal-proof-event-v1",
+      "stream_id": "signal-proof-v1",
+      "deployment_id": "signal-proof-v1",
+      "seq": 15,
+      "received_at": "2026-12-08T23:00:00.000Z",
+      "payload_hash": "16f8822f8589b13feda7a5a6877f54f18f4571570846c35895884187be9f9ecf",
+      "previous_hash": "dcdf98c78162123eabfe293f13afa6531c1fe26e255cb75cf703c0ab714a0489",
+      "key_id": "key-v1"
+    },
+    "chain_hash": "7e1d6a080c99052bb3c304dee359396745fff65edace45e0a6019617625d96a4",
+    "signature": "jadnCNVA/Jo2CznVdjVOSRvBW9OEXbwGTUaMDbFuUjnWnYdsyqdGoMO9ZEJDsWkB5UKVJiNv4m2x1DPyELvfDg==",
+    "tsa": {
+      "status": "pending",
+      "attempts": 0
+    }
   }
 ]
