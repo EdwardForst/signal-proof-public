@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "published_seq": 9,
-  "chain_hash": "e2eaa6cd4ec950e0a92f83d285cdb053d3700a45d13e081ecd93d2744ce7458c",
-  "last_checked_utc_date": "2026-12-09",
-  "last_successful_sync_at": "2026-12-09T12:43:23.151Z"
+  "published_seq": 10,
+  "chain_hash": "910584787a81a9ff0d222be35802705a424e878861f07942fab3baf6fcf4ef0a",
+  "last_checked_utc_date": "2026-12-10",
+  "last_successful_sync_at": "2026-12-10T04:06:34.770Z"
 }
