@@ -352,5 +352,23 @@
       "status": "pending",
       "attempts": 0
     }
+  },
+  {
+    "record": {
+      "domain": "signal-proof-event-v1",
+      "stream_id": "signal-proof-v1",
+      "deployment_id": "signal-proof-v1",
+      "seq": 16,
+      "received_at": "2026-12-12T17:00:00.000Z",
+      "payload_hash": "d04607674dcb5f28301ca78b84131041d46b72f4cb0b6a99be13c59858199487",
+      "previous_hash": "7e1d6a080c99052bb3c304dee359396745fff65edace45e0a6019617625d96a4",
+      "key_id": "key-v1"
+    },
+    "chain_hash": "082f50d8e40a8bcc664309683163bc3cdbf1000325c53e4102fd72109fcac408",
+    "signature": "3TZEI+p6ELU9ekNVBkRwZDVfNC/pBTZLRCapkrR6raz2nS/ooZZ1uhiGqidHbHQiu5bPhzsm28wEnTZecOLNDA==",
+    "tsa": {
+      "status": "pending",
+      "attempts": 0
+    }
   }
 ]
