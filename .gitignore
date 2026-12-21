@@ -3,3 +3,4 @@ dist/
 .env*
 private-key*/
 *.log
+.DS_Store
