@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 
 const MINUTE = 60_000;
-const MAX_SYNC_AGE = 120 * MINUTE;
-const MAX_PAGE_LAG = 120 * MINUTE;
+// Scheduled syncs are best-effort: GitHub has delivered the hourly cron only
+// every few hours (observed gaps up to ~18h), so staleness thresholds must
+// exceed the realistic sync cadence or the checks fire false alarms.
+const MAX_SYNC_AGE = 24 * 60 * MINUTE;
+const MAX_PAGE_LAG = 24 * 60 * MINUTE;
 const MAX_PENDING_AGE = 30 * MINUTE;
 const SCAN_LIMIT = 100;
 const BATCH_SIZE = 10;
@@ -44,7 +47,7 @@ export async function checkArchiveHealth({ pages, archived, fetchSource, now = D
   if (pages.last_successful_sync_at === null) {
     failures.push('Pages has no recorded successful sync time.');
   } else if (age(pages.last_successful_sync_at, now) >= MAX_SYNC_AGE) {
-    failures.push('The last successful sync deployed to Pages is at least 120 minutes old.');
+    failures.push(`The last successful sync deployed to Pages is at least ${MAX_SYNC_AGE / (60 * MINUTE)} hours old.`);
   }
 
   for (const [name, pageHead, sourceHead, firstMissingTime] of [

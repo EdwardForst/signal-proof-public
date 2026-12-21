@@ -29,7 +29,7 @@ test('healthy Pages checkpoints agree with the Worker', async () => {
 test('fresh lag warns and overdue disclosure lag fails using release time', async () => {
   const result = await check({
     source: { '/commitments/head': head(2), '/head': head(1),
-      '/commitments/2': commitment(2, 10, 'verified'), '/records/1': { release_at: utc(120) } },
+      '/commitments/2': commitment(2, 10, 'verified'), '/records/1': { release_at: utc(1500) } },
     archived: [commitment(1, 240, 'verified')],
   });
   assert.deepEqual(result.warnings, ['Pages is behind the source for commitments (1 vs 2).']);
@@ -39,7 +39,7 @@ test('fresh lag warns and overdue disclosure lag fails using release time', asyn
 
 test('stale sync and divergent hashes produce independent failures', async () => {
   const result = await check({
-    page: { last_successful_sync_at: utc(120), commitments: { ...head(1), chain_hash: 'e'.repeat(64) } },
+    page: { last_successful_sync_at: utc(1500), commitments: { ...head(1), chain_hash: 'e'.repeat(64) } },
     archived: [commitment(1, 240, 'verified')],
   });
   assert.equal(result.failures.length, 2);
