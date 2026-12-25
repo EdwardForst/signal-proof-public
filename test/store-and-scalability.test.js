@@ -70,7 +70,9 @@ test('CRL cache and shared verifiedTsaCache verify full archive without redundan
 
   assert.equal(resRecords.verified_records, records.length);
   assert.equal(resCommitments.commitments, commitments.length);
-  assert.equal(verifiedTsaCache.size, commitments.length);
+  // Only TSA-verified commitments enter the cache; pending ones do not.
+  assert.equal(resCommitments.verified_tsa + resCommitments.pending_tsa, commitments.length);
+  assert.equal(verifiedTsaCache.size, resCommitments.verified_tsa);
 
   const stats = getTsaCacheStats();
   assert.equal(stats.roots, 1);
