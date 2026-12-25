@@ -42,7 +42,7 @@ Choose a replay mode and label it in the results.
 5. Charge a declared fee on traded notional; the reference fee is `0.001` per fill. State assumptions for slippage and funding.
 6. Mark the position with the same declared price source. Report returns, drawdown and exposure as a scenario-based replay.
 
-To assess signal coverage, reconcile the sequence against TradingView alert logs. Use exchange execution records to assess actual fills and trading performance.
+To assess signal coverage, reconcile the sequence against upstream alert logs. Use exchange execution records to assess actual fills and trading performance.
 
 ## Publication monitoring and TSA recovery
 
