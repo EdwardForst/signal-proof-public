@@ -76,3 +76,14 @@ test('CRL cache and shared verifiedTsaCache verify full archive without redundan
   assert.equal(stats.roots, 1);
   assert.ok(stats.crls >= 1 && stats.crls <= 3, `Expected deduplicated CRL cache, got ${stats.crls}`);
 });
+
+test('b64 handles large buffers (>200KB) without call stack overflow', async () => {
+  const { b64, from64 } = await import('../lib/protocol.js');
+  const raw = new Uint8Array(250_000);
+  for (let i = 0; i < raw.length; i++) raw[i] = i & 0xff;
+  const encoded = b64(raw);
+  const decoded = from64(encoded);
+  assert.equal(decoded.length, raw.length);
+  assert.equal(decoded[0], 0);
+  assert.equal(decoded[249_999], 249_999 & 0xff);
+});
