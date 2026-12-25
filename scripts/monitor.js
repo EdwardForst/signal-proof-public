@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { setTimeout } from 'node:timers/promises';
+import { loadCommitments } from '../lib/store.js';
 import { checkArchiveHealth } from './archive-health.js';
 import { recoverPublication } from './recover-publication.js';
 import { actionMask, sourceClient } from './source.js';
@@ -23,7 +23,7 @@ async function readPages(path) {
 try {
   const fetchSource = sourceClient(process.env.SOURCE_URL, { attempts: 2, mask: actionMask });
   const pages = await readPages('data/status.json');
-  const archived = JSON.parse(readFileSync('data/commitments.json', 'utf8'));
+  const archived = loadCommitments();
   const result = await checkArchiveHealth({ pages, archived, fetchSource });
   const { seq, chain_hash } = pages.disclosures;
   if (seq > 0) {

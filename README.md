@@ -2,7 +2,7 @@
 
 [Website](https://edwardforst.github.io/signal-proof-public/) · [Publisher](https://x.com/EdwardForst379)
 
-This repository begins at genesis. No earlier signals are included or claimed.
+This repository begins at genesis. No earlier signals are included or claimed. Sequences `#1–#17` are initial end-to-end commissioning test records preserved verbatim for chain continuity; production strategy signals begin at sequence `#18`.
 
 Signals disclose their hourly UTC interval, buy/sell direction and transaction quantity for the neutral market identifier `BTC-USDT-PERP`. Quantity is order size, not the resulting position; reversals include the closing leg. Exact source times, prices, account positions and producer identifiers are excluded.
 
@@ -19,7 +19,7 @@ npm ci
 npm run verify
 ```
 
-Download [records](https://edwardforst.github.io/signal-proof-public/data/records.json), [commitments](https://edwardforst.github.io/signal-proof-public/data/commitments.json) and the [checkpoint](https://edwardforst.github.io/signal-proof-public/data/manifest.json). Public key and TSA root are in `trust/`; pin trusted fingerprints independently. Compare the final sequence and hash with a previously saved checkpoint.
+Download [records](https://edwardforst.github.io/signal-proof-public/data/records.json), [commitments](https://edwardforst.github.io/signal-proof-public/data/commitments.json) and the [checkpoint](https://edwardforst.github.io/signal-proof-public/data/manifest.json). In the Git repository, proofs are stored as immutable 250-record chunks under `data/chunks/` with content-addressed DER CRLs deduplicated under `data/crls/`, indexed by `data/manifest.json`; `npm run build` also materializes full `records.json` and `commitments.json` bundles into `dist/data/` for direct download and standalone verification. Public key and TSA root are in `trust/`; pin trusted fingerprints independently. Compare the final sequence and hash with a previously saved checkpoint.
 
 For downloaded records:
 
@@ -35,7 +35,7 @@ An LLM can clone this repository, run the verifier, read the verified signals an
 
 Choose a replay mode and label it in the results.
 
-1. Use only records accepted by `npm run verify`.
+1. Use only records accepted by `npm run verify`. Exclude sequences `#1–#17` (initial commissioning test records) and start production strategy replay at sequence `#18` unless auditing the full genesis chain.
 2. **Historical existence scenario.** Use the verified RFC 3161 `tsa.gen_time` as the reference time. This tests a hypothetical entry after the signal already existed, while its contents could still be private.
 3. **Publicly reproducible scenario.** Choose a public distribution channel and use the first documented time at which the complete disclosure was observed there. Retain a timestamped archive observation or publication record tied to the verified disclosure (sequence and chain hash). `release_at` is the earliest eligibility time, and `last_successful_sync_at` describes archive freshness. If public availability cannot be established for a record, report that gap and exclude it from this scenario. In either mode, use the first market-data bar strictly after the chosen reference time. Identify the public price source and bar interval.
 4. Declare initial equity and initial position. Apply `buy` quantities as positive changes and `sell` quantities as negative changes.
