@@ -423,5 +423,23 @@
       "revocation_status": "crl_checked_at_issuance",
       "crl_sha256": "d4dce5c662d25ee933d185ccd9528a284797358abb440efb142e83d3692ea8b8"
     }
+  },
+  {
+    "record": {
+      "domain": "signal-proof-event-v1",
+      "stream_id": "signal-proof-v1",
+      "deployment_id": "signal-proof-v1",
+      "seq": 18,
+      "received_at": "2026-12-25T10:00:00.000Z",
+      "payload_hash": "d6dd1554b411b6bed6573dbc53a42a5d2198f2526c7637d5b48dc42db1321082",
+      "previous_hash": "3fe281a499464216a2351e5264a9d5cc7248afaa67e26d35c8b6a9f1dcef8ceb",
+      "key_id": "key-v1"
+    },
+    "chain_hash": "0668faa996b4e7ffe00f6770274486a5f7930adde545a1610d42bd61d4244078",
+    "signature": "JhysCqPbelcvdcozz696duDcyxE3NTyO+lpa1Bfw66qt82t/WCHwlD9pa/A2S89DKewimct5by8TZamoOLwSAg==",
+    "tsa": {
+      "status": "pending",
+      "attempts": 0
+    }
   }
 ]
