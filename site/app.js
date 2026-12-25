@@ -1,5 +1,5 @@
 import {verifyArchive} from '../lib/archive.js';
-import {verifyCommitments,matchDisclosures} from '../lib/commitments.js';
+import {verifyCommitments,matchDisclosures,overdueUnrevealedCommitments} from '../lib/commitments.js';
 import {b64,hex} from '../lib/protocol.js';
 
 const PAGE_SIZE=50;
@@ -187,9 +187,11 @@ try{
     },
    });
    matchDisclosures(records,commitments);
+    const overdue=overdueUnrevealedCommitments(commitments,records.length,trust.config,Date.now());
+    if(overdue.length)throw Error('Overdue unrevealed commitments: '+overdue.join(', '));
    if(result.verified_records!==manifest.published_seq||result.chain_hash!==manifest.chain_hash)throw Error('Checkpoint mismatch');
    state.className='success';
-   state.textContent='Verified '+result.verified_records+' disclosed records and '+committed.commitments+' commitments. TSA pending: '+committed.pending_tsa+'.';
+   state.textContent='Verified '+result.verified_records+' disclosed records and '+committed.commitments+' commitments. TSA pending: '+committed.pending_tsa+'. Overdue unrevealed commitments: '+overdue.length+'.';
   }catch(error){
    state.className='error';
    state.textContent='Verification failed: '+error.message;

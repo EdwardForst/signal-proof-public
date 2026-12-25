@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {verifyArchive} from '../lib/archive.js';
-import {verifyCommitments,matchDisclosures} from '../lib/commitments.js';
+import {verifyCommitments,matchDisclosures,overdueUnrevealedCommitments} from '../lib/commitments.js';
 import {validateHourly} from '../lib/hourly.js';
 import {loadCommitments,loadManifest,loadRecords,STORAGE_FORMAT} from '../lib/store.js';
 const [recordsArg,keyPath='trust/public-key.txt',rootPath='trust/freetsa-root.pem']=process.argv.slice(2);
@@ -15,8 +15,11 @@ if(isDefaultArchive){
  validateHourly({schema_version:'6',event_type:'signal',deployment_id:config.deployment_id,symbol:'BTC-USDT-PERP',timeframe:'60',time_bucket_start:3600000,action:'buy',quantity:'1',disclosure_nonce:'0'.repeat(64)});
  const commitments=loadCommitments();
  const committed=await verifyCommitments(commitments,trust,Date.now(),{verifiedTsaCache});
- console.log(JSON.stringify(committed));
  matchDisclosures(records,commitments);
+ const overdue=overdueUnrevealedCommitments(commitments,records.length,config,Date.now());
+ assert.equal(overdue.length,0,'Overdue unrevealed commitments: '+overdue.join(', '));
+ committed.overdue_unrevealed_commitments=overdue.length;
+ console.log(JSON.stringify(committed));
  const manifest=loadManifest();
  assert.equal(result.verified_records,manifest.published_seq);assert.equal(result.chain_hash,manifest.chain_hash);
  if(manifest.storage?.format===STORAGE_FORMAT){
