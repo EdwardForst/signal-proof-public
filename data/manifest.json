@@ -3,7 +3,7 @@
   "published_seq": 17,
   "chain_hash": "3fe281a499464216a2351e5264a9d5cc7248afaa67e26d35c8b6a9f1dcef8ceb",
   "last_checked_utc_date": "2026-12-25",
-  "last_successful_sync_at": "2026-12-25T10:37:44.456Z",
+  "last_successful_sync_at": "2026-12-25T10:50:56.627Z",
   "storage": {
     "format": "chunked-v1",
     "chunk_size": 250,
