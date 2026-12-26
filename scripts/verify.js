@@ -22,10 +22,9 @@ if(isDefaultArchive){
  console.log(JSON.stringify(committed));
  const manifest=loadManifest();
  assert.equal(result.verified_records,manifest.published_seq);assert.equal(result.chain_hash,manifest.chain_hash);
- if(manifest.storage?.format===STORAGE_FORMAT){
-  assert.equal(committed.commitments,manifest.storage.commitments_count);
-  assert.equal(committed.chain_hash,manifest.storage.commitments_chain_hash);
- }
+ assert.equal(manifest.storage?.format,STORAGE_FORMAT);
+ assert.equal(committed.commitments,manifest.storage.commitments_count);
+ assert.equal(committed.chain_hash,manifest.storage.commitments_chain_hash);
  if(manifest.last_successful_sync_at!==undefined){
   const syncedAt=new Date(manifest.last_successful_sync_at);
   assert.equal(syncedAt.toISOString(),manifest.last_successful_sync_at);

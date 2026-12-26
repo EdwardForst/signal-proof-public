@@ -43,9 +43,9 @@ try{
   load('data/manifest.json'),
  ]);
  const trust={config,key:key.trim(),root};
- const isChunked=manifest.storage?.format==='chunked-v1';
- const recordChunks=isChunked?[...(manifest.storage.records_chunks||[])]:[];
- const commitmentChunks=isChunked?[...(manifest.storage.commitments_chunks||[])]:[];
+ if(manifest.storage?.format!=='chunked-v1')throw Error('Unsupported archive format');
+ const recordChunks=[...(manifest.storage.records_chunks||[])];
+ const commitmentChunks=[...(manifest.storage.commitments_chunks||[])];
  const crlB64Cache=new Map();
  const loadedRecordChunks=new Map();
 
@@ -85,17 +85,8 @@ try{
   return data;
  }
 
- let legacyRecords=null;
- let legacyCommitments=null;
- const totalRecords=isChunked?manifest.published_seq:0;
- const totalCommitments=isChunked?(manifest.storage.commitments_count??0):0;
-
- if(!isChunked){
-  [legacyRecords,legacyCommitments]=await Promise.all([load('data/records.json'),load('data/commitments.json')]);
- }
-
- const displayTotalRecords=isChunked?totalRecords:legacyRecords.length;
- const displayTotalCommitments=isChunked?totalCommitments:legacyCommitments.length;
+ const displayTotalRecords=manifest.published_seq;
+ const displayTotalCommitments=manifest.storage.commitments_count??0;
 
  el('count').textContent=displayTotalRecords;
  el('commitment-count').textContent=displayTotalCommitments;
@@ -110,21 +101,13 @@ try{
  let pendingBuffer=[];
 
  async function renderNextPage(){
-  if(isChunked){
-   while(pendingBuffer.length<PAGE_SIZE&&nextChunkIdx>=0){
-    const chunk=await loadRecordChunk(nextChunkIdx--);
-    pendingBuffer.push(...[...chunk].reverse());
-   }
-   const batch=pendingBuffer.splice(0,PAGE_SIZE);
-   renderRows(batch);
-   renderedCount+=batch.length;
-  }else{
-   const start=displayTotalRecords-renderedCount;
-   const end=Math.max(0,start-PAGE_SIZE);
-   const batch=legacyRecords.slice(end,start).reverse();
-   renderRows(batch);
-   renderedCount+=batch.length;
+  while(pendingBuffer.length<PAGE_SIZE&&nextChunkIdx>=0){
+   const chunk=await loadRecordChunk(nextChunkIdx--);
+   pendingBuffer.push(...[...chunk].reverse());
   }
+  const batch=pendingBuffer.splice(0,PAGE_SIZE);
+  renderRows(batch);
+  renderedCount+=batch.length;
   const footer=el('pagination');
   if(displayTotalRecords>0){
    footer.hidden=false;
@@ -147,25 +130,19 @@ try{
   state.className='';
   state.textContent='Loading proof chunks…';
   try{
-   let records,commitments;
-   if(isChunked){
-    const rawRecords=[];
-    for(let i=0;i<recordChunks.length;i++){
-     const chunk=await loadRecordChunk(i);
-     rawRecords.push(...chunk);
-    }
-    const rawCommitments=[];
-    for(let i=0;i<commitmentChunks.length;i++){
-     const chunk=await load(commitmentChunks[i].file);
-     rawCommitments.push(...chunk);
-    }
-    state.textContent='Loading CRLs…';
-    records=await hydrateList(rawRecords);
-    commitments=await hydrateList(rawCommitments);
-   }else{
-    records=legacyRecords;
-    commitments=legacyCommitments;
+   const rawRecords=[];
+   for(let i=0;i<recordChunks.length;i++){
+    const chunk=await loadRecordChunk(i);
+    rawRecords.push(...chunk);
    }
+   const rawCommitments=[];
+   for(let i=0;i<commitmentChunks.length;i++){
+    const chunk=await load(commitmentChunks[i].file);
+    rawCommitments.push(...chunk);
+   }
+   state.textContent='Loading CRLs…';
+   const records=await hydrateList(rawRecords);
+   const commitments=await hydrateList(rawCommitments);
 
    const verifiedTsaCache=new Map();
    const result=await verifyArchive(records,trust,Date.now(),{
