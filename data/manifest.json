@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "published_seq": 17,
-  "chain_hash": "3fe281a499464216a2351e5264a9d5cc7248afaa67e26d35c8b6a9f1dcef8ceb",
+  "published_seq": 18,
+  "chain_hash": "0668faa996b4e7ffe00f6770274486a5f7930adde545a1610d42bd61d4244078",
   "last_checked_utc_date": "2027-01-01",
-  "last_successful_sync_at": "2027-01-01T08:10:40.903Z",
+  "last_successful_sync_at": "2027-01-01T16:38:07.198Z",
   "storage": {
     "format": "chunked-v1",
     "chunk_size": 250,
-    "commitments_count": 28,
-    "commitments_chain_hash": "3fa4aa9a6fd51af564f4651d2fa355fc53e9b3cab9ac0d21db361c8ddba6677b",
+    "commitments_count": 29,
+    "commitments_chain_hash": "6df9eb25ec8bc527ae79d26f0f4b90c91ac8a9c1d5a3c6259c572c543724a6f0",
     "commitments_chunks": [
       {
         "file": "data/chunks/commitments-0001.json",
         "from_seq": 1,
-        "to_seq": 28,
-        "count": 28
+        "to_seq": 29,
+        "count": 29
       }
     ],
     "records_chunks": [
       {
         "file": "data/chunks/records-0001.json",
         "from_seq": 1,
-        "to_seq": 17,
-        "count": 17
+        "to_seq": 18,
+        "count": 18
       }
     ],
     "crls": [
