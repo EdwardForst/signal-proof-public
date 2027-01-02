@@ -2,19 +2,19 @@
   "schema_version": 1,
   "published_seq": 18,
   "chain_hash": "0668faa996b4e7ffe00f6770274486a5f7930adde545a1610d42bd61d4244078",
-  "last_checked_utc_date": "2027-01-01",
-  "last_successful_sync_at": "2027-01-01T22:41:56.116Z",
+  "last_checked_utc_date": "2027-01-02",
+  "last_successful_sync_at": "2027-01-02T03:25:26.225Z",
   "storage": {
     "format": "chunked-v1",
     "chunk_size": 250,
-    "commitments_count": 29,
-    "commitments_chain_hash": "6df9eb25ec8bc527ae79d26f0f4b90c91ac8a9c1d5a3c6259c572c543724a6f0",
+    "commitments_count": 31,
+    "commitments_chain_hash": "07fdb93bb8421bc33433b731d6f8c4131fe5353c8f6462c3f48136f4ae7edc45",
     "commitments_chunks": [
       {
         "file": "data/chunks/commitments-0001.json",
         "from_seq": 1,
-        "to_seq": 29,
-        "count": 29
+        "to_seq": 31,
+        "count": 31
       }
     ],
     "records_chunks": [
